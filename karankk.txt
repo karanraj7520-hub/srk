@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Khushi ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff6fa5, #ffb6d9);
+    overflow: hidden;
+    text-align: center;
+}
+
+h1 {
+    color: white;
+    font-size: 32px;
+    padding: 0 15px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+    max-width: 90%;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4d88;
+}
+
+#noBtn {
+    background: #ff4d88;
+    color: white;
+}
+
+.emoji, .confetti {
+    position: absolute;
+    font-size: 24px;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body onclick="startMusic()">
+
+<h1>Khushi 💖<br>Will u be my Valentine lole?</h1>
+
+<div>
+    <button id="yesBtn" onclick="yesClicked()">Yes 💍</button>
+    <button id="noBtn" onclick="noClicked()">No 🙈</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let noCount = 0;
+let yesSize = 18;
+
+const noTexts = [
+    "kya yaar no dba diya 😔",
+    "kya yaar beba kitni baar no dbaoge 😭",
+    "ab bas bhi kro 💔",
+    "kya hua meri jaan yess nhi krogi kya 🥺",
+    "are meri baby meri sonaa darling kya huaa jaan 😭",
+    "ab to yess krdo ❤️",
+    "are meri jaan itna dba diya h ki no ka pani nikal gya 😩"
+];
+
+function startMusic(){
+    document.getElementById("bgMusic").play();
+}
+
+function yesClicked() {
+    document.body.innerHTML = `
+        <h1 style="color:white; padding:20px;">
+        Yayyyyy Khushi ❤️ <br><br>
+        You Made Me The Happiest Person 😭💖
+        </h1>
+    `;
+    confettiBlast();
+}
+
+function noClicked() {
+    noCount++;
+
+    yesSize += 10;
+    const yesBtn = document.getElementById("yesBtn");
+    yesBtn.style.fontSize = yesSize + "px";
+    yesBtn.style.padding = (yesSize/2) + "px " + yesSize + "px";
+
+    const noBtn = document.getElementById("noBtn");
+    if(noCount <= noTexts.length){
+        noBtn.innerText = noTexts[noCount - 1];
+    } else {
+        noBtn.innerText = "ab seriously yess krdo 😭❤️";
+    }
+
+    sadRain();
+}
+
+function sadRain(){
+    for(let i=0; i<25; i++){
+        let emoji = document.createElement("div");
+        emoji.classList.add("emoji");
+        emoji.innerText = Math.random() > 0.5 ? "😔" : "😭";
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.fontSize = (Math.random()*20 + 20) + "px";
+        document.body.appendChild(emoji);
+
+        setTimeout(() => { emoji.remove(); }, 3000);
+    }
+}
+
+function confettiBlast(){
+    for(let i=0; i<40; i++){
+        let conf = document.createElement("div");
+        conf.classList.add("confetti");
+        conf.innerText = ["🎉","💖","✨","💍"][Math.floor(Math.random()*4)];
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.fontSize = (Math.random()*20 + 20) + "px";
+        document.body.appendChild(conf);
+
+        setTimeout(() => { conf.remove(); }, 3000);
+    }
+}
+</script>
+
+</body>
+</html>
